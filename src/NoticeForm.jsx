@@ -8,24 +8,47 @@ export default function NoticeForm({ session }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await supabase.from('notices').insert([
+    const { error } = await supabase.from('notices').insert([
       { title, body, category, user_id: session.user.id }
     ]);
-    setTitle('');
-    setBody('');
+    
+    if (!error) {
+      setTitle('');
+      setBody('');
+    } else {
+      console.error("Error posting notice:", error);
+    }
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ padding: '15px', border: '2px dashed #007BFF', marginBottom: '20px' }}>
-      <h3>Post a Notice</h3>
-      <input type="text" placeholder="Title" required value={title} onChange={(e) => setTitle(e.target.value)} style={{ display: 'block', margin: '5px 0' }}/>
-      <textarea placeholder="Notice Body" required value={body} onChange={(e) => setBody(e.target.value)} style={{ display: 'block', margin: '5px 0', width: '100%', height: '60px' }} />
-      <select value={category} onChange={(e) => setCategory(e.target.value)}>
-        <option value="Academic">Academic</option>
-        <option value="Event">Event</option>
-        <option value="Urgent">Urgent</option>
-      </select>
-      <button type="submit" style={{ marginLeft: '10px' }}>Post</button>
-    </form>
+    <div className="card" style={{ borderTop: '4px solid var(--accent)' }}>
+      <h3 style={{ marginTop: 0, marginBottom: '1.5rem' }}>Post a New Notice</h3>
+      <form onSubmit={handleSubmit}>
+        <div className="form-group">
+          <input 
+            type="text" 
+            placeholder="Notice Title" 
+            required 
+            value={title} 
+            onChange={(e) => setTitle(e.target.value)} 
+          />
+          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+            <option value="Academic">Academic</option>
+            <option value="Event">Event</option>
+            <option value="Urgent">Urgent</option>
+            <option value="General">General</option>
+          </select>
+          <textarea 
+            placeholder="Write your notice details here..." 
+            required 
+            value={body} 
+            onChange={(e) => setBody(e.target.value)} 
+          />
+        </div>
+        <button type="submit" className="btn btn-primary" style={{ marginTop: '0.5rem' }}>
+          Publish Notice
+        </button>
+      </form>
+    </div>
   );
 }

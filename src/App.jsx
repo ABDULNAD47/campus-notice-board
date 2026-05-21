@@ -23,13 +23,21 @@ export default function App() {
   };
 
   return (
-    <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
-        <h1>Campus Notice Board</h1>
-        {session && <button onClick={handleSignOut}>Sign Out</button>}
-      </header>
+    <div className="app-container">
+      <h1 className="page-title">Campus Notice Board</h1>
       
-      {!session ? <Auth /> : <p>Welcome, {session.user.email}</p>}
+      <div className="header-actions">
+        <p style={{ margin: 0, color: 'var(--text-muted)', fontWeight: '500' }}>
+          {session ? `Logged in as: ${session.user.email}` : 'Viewing as: Public Visitor'}
+        </p>
+        {session && (
+          <button className="btn btn-secondary" style={{ width: 'auto' }} onClick={handleSignOut}>
+            Sign Out
+          </button>
+        )}
+      </div>
+      
+      {!session && <Auth />}
       
       <NoticeBoard session={session} />
     </div>
